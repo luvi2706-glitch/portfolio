@@ -1,0 +1,149 @@
+/* VERSIONE "PRO": il lavoro prima di tutto, l'arcade come accento.
+   - intro breve e automatica
+   - showreel a tutto schermo in apertura
+   - griglia progetti più grande, con il primo progetto in evidenza
+   - font pixel solo per piccoli dettagli, testi in Space Grotesk */
+
+/* ---------- INTRO ---------- */
+.pro .boot-inner { gap: 16px; }
+.pro .boot-avatar { width: 96px; height: 120px; }
+.pro .boot-title { font-size: clamp(40px, 9vw, 104px); }
+.pro .boot-bar { width: min(320px, 70vw); height: 12px; border: 2px solid var(--ink); padding: 2px; }
+.pro .boot-bar i { display: block; height: 100%; width: 0; background: var(--red); animation: load 1.7s steps(12) forwards; }
+.pro .boot-load { font: 10px var(--px); color: var(--dim); margin: 0; letter-spacing: .1em; }
+.pro .boot-skip { position: absolute; right: 20px; bottom: 20px; }
+@keyframes load { to { width: 100%; } }
+
+/* ---------- HUD più sobrio ---------- */
+.pro .hud { font: 600 13px var(--term); letter-spacing: .08em; text-transform: uppercase; padding-block: 12px; border-bottom-width: 1px; border-color: rgba(246,232,210,.12); background: rgba(8,7,15,.72); }
+.pro .hud-1up { font: 10px var(--px); }
+.pro .hud-nav { gap: 26px; }
+.pro .hud-nav a { border-bottom-width: 2px; }
+.pro .hud-score { display: none; }
+
+/* ---------- HERO: showreel a tutto schermo ---------- */
+.pro .hero { min-height: min(100svh, 980px); background: #05040c; }
+.pro .hero-reel { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* ombra a sinistra per leggere il nome + righe CRT solo sul video */
+.pro .hero-shade { position: absolute; inset: 0; pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 3px),
+    linear-gradient(90deg, rgba(5,4,12,.92) 0%, rgba(5,4,12,.62) 42%, rgba(5,4,12,.12) 75%),
+    linear-gradient(0deg, rgba(5,4,12,.95) 0%, rgba(5,4,12,0) 38%); }
+.pro .hero-inner { align-items: end; grid-template-columns: 1fr; padding-top: 120px; padding-bottom: clamp(70px, 9vh, 110px); }
+.pro .hero-text::before { display: none; }
+.pro .hero-kicker { font: 10px var(--px); color: var(--yel); margin: 0 0 18px; letter-spacing: .12em; }
+.pro .hero-kicker b { color: var(--red); margin-right: 8px; animation: blink 1.2s steps(1) infinite; }
+.pro .glitch { font-size: clamp(56px, 10.5vw, 156px); text-shadow: 6px 6px 0 var(--red), 0 8px 60px rgba(0,0,0,.6); }
+.pro .hero-class { margin: 22px 0 14px; min-height: 1.6em; font-size: clamp(11px, 1.2vw, 14px); color: var(--yel); }
+.pro .hero-line { font-size: clamp(17px, 1.6vw, 21px); line-height: 1.45; max-width: 34ch; margin: 0 0 26px; color: #fffaf0; }
+.pro .hero-stats { gap: 0; margin-bottom: 30px; }
+.pro .hero-stats div { background: none; border: 0; border-left: 2px solid var(--red); padding: 2px 22px 2px 14px; gap: 4px; }
+.pro .hero-stats b { font-size: 20px; }
+.pro .hero-stats span { color: var(--ink); opacity: .75; }
+.pro .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+.pro .hero-cta .btn-ghost { border-width: 2px; padding: 16px 20px; }
+.pro .hero-stage { display: none; }
+.pro .hero-avatar { width: min(190px, 60%); filter: drop-shadow(0 0 24px rgba(255,42,79,.45)); }
+.pro .bubble { top: auto; bottom: 100%; right: 0; margin-bottom: -20px; }
+.pro .stage-floor { display: none; }
+.pro .marquee { font-size: 11px; padding: 10px 0; }
+
+/* ---------- PROGETTI ---------- */
+.pro .levels { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
+.pro .card { border-width: 0; background: transparent; }
+.pro .card-screen { aspect-ratio: 16/10; border: 2px solid transparent; transition: border-color .15s; }
+.pro .card:hover, .pro .card:focus-visible { box-shadow: none; transform: translateY(-4px); }
+.pro .card:hover .card-screen, .pro .card:focus-visible .card-screen { border-color: var(--red); box-shadow: 6px 6px 0 var(--red); }
+.pro .card-screen::after { display: none; }
+.pro .card-info { padding: 14px 2px 6px; }
+.pro .card-title { font-size: 22px; }
+/* il primo progetto della griglia in grande */
+.pro .levels .card.feat { grid-column: span 2; grid-row: span 2; }
+.pro .levels .card.feat .card-screen { aspect-ratio: auto; height: 100%; min-height: 360px; }
+.pro .levels .card.feat { grid-template-rows: 1fr auto; }
+.pro .levels .card.feat .card-title { font-size: clamp(24px, 2.6vw, 34px); }
+
+@media (max-width: 1000px) {
+  .pro .levels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .pro .hero-inner { grid-template-columns: 1fr; padding-top: 90px; }
+  .pro .hero-stage { display: none; }
+  .pro .hero-shade { background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 3px),
+    linear-gradient(0deg, rgba(5,4,12,.96) 0%, rgba(5,4,12,.7) 50%, rgba(5,4,12,.25) 100%); }
+}
+@media (max-width: 600px) {
+  .pro .hud { font-size: 11px; }
+  .pro .hud-nav { gap: 14px; }
+  .pro .glitch { font-size: clamp(50px, 16vw, 72px); }
+  .pro .hero-stats { flex-wrap: nowrap; }
+  .pro .hero-stats div { padding: 2px 10px; flex: 1; }
+  .pro .hero-stats b { font-size: 16px; }
+  .pro .hero-stats span { font-size: 11px; line-height: 1.2; }
+  .pro .levels { grid-template-columns: 1fr; gap: 22px; }
+  .pro .levels .card.feat { grid-column: auto; grid-row: auto; }
+  .pro .levels .card.feat .card-screen { aspect-ratio: 16/10; height: auto; min-height: 0; }
+  .pro .card-title { font-size: 19px; }
+  .pro .card-tags .tag:nth-child(n+3) { display: inline-block; }
+}
+
+/* ---------- SHOWREEL COME UN FILM: letterbox + mirino arcade ---------- */
+/* bande nere cinema che entrano all'apertura */
+.pro .hero::before, .pro .hero::after { content: ""; position: absolute; left: 0; right: 0; height: 6.5vh; background: #000; z-index: 1; pointer-events: none; animation: bars 1.2s cubic-bezier(.2,.7,.2,1) both .3s; }
+.pro .hero::before { top: 0; transform-origin: top; }
+.pro .hero::after { bottom: 0; transform-origin: bottom; }
+@keyframes bars { from { transform: scaleY(0); } }
+.pro .hero-inner, .pro .marquee { z-index: 2; }
+.pro .hero-reel { animation: reelIn 1.6s ease-out both; }
+@keyframes reelIn { from { opacity: 0; transform: scale(1.06); filter: blur(6px); } }
+
+/* mirino: angoli pixel, PLAY, timecode */
+.pro .vf { position: absolute; inset: calc(6.5vh + 18px) var(--gut); z-index: 2; pointer-events: none; font: 10px var(--px); color: var(--ink); }
+.pro .vf-c { position: absolute; width: 26px; height: 26px; border: 3px solid var(--ink); opacity: .85; }
+.pro .vf-c.tl { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+.pro .vf-c.tr { top: 0; right: 0; border-left: 0; border-bottom: 0; }
+.pro .vf-c.bl { bottom: 0; left: 0; border-right: 0; border-top: 0; }
+.pro .vf-c.br { bottom: 0; right: 0; border-left: 0; border-top: 0; }
+.pro .vf-rec { position: absolute; top: 8px; left: 40px; display: flex; align-items: center; gap: 8px; letter-spacing: .12em; }
+.pro .vf-rec i { width: 10px; height: 10px; background: var(--red); box-shadow: 0 0 12px var(--red); animation: blink 1s steps(1) infinite; }
+.pro .vf-tc { position: absolute; top: 8px; right: 40px; color: var(--yel); letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+
+/* avanzamento a segmenti, uno per inquadratura */
+.pro .reel-prog { position: absolute; z-index: 2; left: calc(var(--gut) + 40px); right: calc(var(--gut) + 40px); bottom: calc(6.5vh + 26px); display: flex; gap: 4px; pointer-events: none; }
+.pro .reel-prog i { flex: 1; height: 3px; background: rgba(246,232,210,.22); overflow: hidden; }
+.pro .reel-prog b { display: block; height: 100%; width: 0; background: var(--ink); }
+
+/* cosa sta andando in onda: porta al progetto */
+.pro .now-playing { position: absolute; z-index: 3; right: calc(var(--gut) + 40px); bottom: calc(6.5vh + 48px); display: grid; justify-items: end; gap: 4px; text-align: right; color: var(--ink); text-decoration: none; padding: 12px 0 0 24px; }
+.pro .now-playing small { font: 9px var(--px); color: var(--dim); letter-spacing: .14em; }
+.pro .now-playing b { font: 9px var(--px); color: var(--red); letter-spacing: .08em; margin-top: 4px; }
+.pro .now-playing span { font: 700 clamp(18px, 1.7vw, 24px)/1.15 var(--term); letter-spacing: -.01em; max-width: 22ch; }
+.pro .now-playing em { font: normal 9px var(--px); color: var(--yel); margin-top: 6px; opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .2s; }
+.pro .now-playing:hover em, .pro .now-playing:focus-visible em { opacity: 1; transform: none; }
+.pro .now-playing:hover span { color: var(--yel); }
+.pro .now-playing.swap b, .pro .now-playing.swap span { animation: npIn .45s steps(5) both; }
+@keyframes npIn { from { opacity: 0; clip-path: inset(0 100% 0 0); } }
+
+@media (max-width: 860px) {
+  .pro .hero::before, .pro .hero::after { height: 0; }
+  .pro .vf { inset: 78px 14px 16px; }
+  .pro .vf-rec { left: 34px; } .pro .vf-tc { right: 34px; }
+  .pro .reel-prog { left: 34px; right: 34px; bottom: 28px; }
+  .pro .now-playing { top: 120px; bottom: auto; right: 34px; padding: 0; }
+  .pro .now-playing small { display: none; }
+  .pro .now-playing span { font-size: 15px; }
+  .pro .hero-inner { padding-bottom: 60px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pro .hero::before, .pro .hero::after, .pro .hero-reel { animation: none; }
+}
+
+/* l'hero occupa esattamente lo schermo sotto il menu, con entrambe le bande cinema visibili */
+.pro .hero { min-height: calc(100svh - 56px); }
+.pro .marquee { display: none; }
+@media (max-width: 860px) { .pro .hero { min-height: calc(100svh - 90px); } }
+.pro .hero-inner { padding-top: calc(6.5vh + 64px); padding-bottom: calc(6.5vh + 66px); }
+.pro .glitch { font-size: clamp(54px, 9vw, 132px); }
+@media (max-width: 860px) { .pro .hero-inner { padding-top: 150px; padding-bottom: 64px; } .pro .glitch { font-size: clamp(50px, 16vw, 72px); } }

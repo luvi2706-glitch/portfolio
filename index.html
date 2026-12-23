@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Luca Villa — Creative Art Director & AI Creative Director</title>
+<meta name="description" content="Luca Villa — Creative Art Director & AI Creative Director. Portfolio: campaigns, video and art direction for Diesel, Heineken, Netflix, Sky, Mulino Bianco and more.">
+<meta name="author" content="Luca Villa">
+<meta name="theme-color" content="#0c0b1a">
+<link rel="canonical" href="https://lucavillart.com/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<!-- Anteprima quando il link viene condiviso (LinkedIn, WhatsApp, X…) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Luca Villa">
+<meta property="og:title" content="Luca Villa — Creative Art Director & AI Creative Director">
+<meta property="og:description" content="Campaigns, films and formats for Diesel, Heineken, Netflix, Sky and more. 38 awards, 17 Cannes Lions.">
+<meta property="og:url" content="https://lucavillart.com/">
+<meta property="og:image" content="https://lucavillart.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/press-start-2p-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/rubik-mono-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/pro.css">
+<link rel="preload" href="assets/work/reel-loop.webp" as="image">
+</head>
+<body class="pro">
+
+<!-- SCHERMATA DI AVVIO -->
+<div id="boot" class="boot" role="dialog" aria-label="Start screen">
+  <div class="boot-inner">
+    <p class="boot-small">LV ENTERTAINMENT SYSTEM &nbsp;©2017–2026</p>
+    <div class="boot-avatar" id="bootAvatar"></div>
+    <h1 class="boot-title"><span>LUCA</span><span>VILLA</span></h1>
+    <p class="boot-sub">CREATIVE ART DIRECTOR · AI CREATIVE DIRECTOR</p>
+    <div class="boot-bar" aria-hidden="true"><i></i></div>
+    <p class="boot-load blink">LOADING PORTFOLIO…</p>
+    <button class="coin" id="startBtn" hidden>start</button>
+    <button class="boot-skip" id="skipBtn">skip ›</button>
+  </div>
+</div>
+
+<!-- HUD -->
+<header class="hud" id="hud">
+  <a class="hud-1up" href="#top"><b>1UP</b> LUCA VILLA</a>
+  <nav class="hud-nav" aria-label="Main">
+    <a href="#projects">Projects</a>
+    <a href="#resume">Resume</a>
+    <a href="#awards">Awards</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="hud-right">
+    <span class="hud-score">HI <b id="hiScore">000000</b></span>
+    <button class="hud-btn" id="soundBtn" aria-pressed="true" title="Sound on/off">SND ON</button>
+    <button class="hud-btn" id="crtBtn" aria-pressed="true" title="CRT effect on/off">CRT</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <video class="hero-reel" id="heroReel" src="assets/work/reel-loop.mp4" poster="assets/work/reel-loop.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <!-- mirino sopra lo showreel: angoli, PLAY, timecode, avanzamento, progetto in onda -->
+    <div class="vf" aria-hidden="true">
+      <i class="vf-c tl"></i><i class="vf-c tr"></i><i class="vf-c bl"></i><i class="vf-c br"></i>
+      <span class="vf-rec"><i></i>PLAY</span>
+      <span class="vf-tc" id="vfTc">00:00:00:00</span>
+    </div>
+    <a class="now-playing" id="nowPlaying" href="#projects">
+      <small>NOW PLAYING</small>
+      <b id="npClient">Sky Sport</b>
+      <span id="npTitle">UEFA Champions League — Unscripted</span>
+      <em>Open project ▶</em>
+    </a>
+    <div class="reel-prog" id="reelProg" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-text">
+        <p class="hero-kicker"><b>1UP</b> PLAYER SELECT</p>
+        <h1 class="glitch" data-text="LUCA VILLA">LUCA VILLA</h1>
+        <p class="hero-class"><span id="typed"></span><i class="caret"></i></p>
+        <p class="hero-line">Campaigns, films and 100% AI productions for Sky, Netflix, Diesel and Heineken.</p>
+        <div class="hero-stats">
+          <div><b id="statAwards">38</b><span>awards</span></div>
+          <div><b>17</b><span>Cannes Lions</span></div>
+          <div><b id="statYears">9</b><span>years in the game</span></div>
+        </div>
+        <div class="hero-cta">
+          <a class="btn-play" href="#projects" data-sfx="start">▶ PRESS START</a>
+          <a class="btn-ghost" href="#contact">Hire me</a>
+        </div>
+      </div>
+      <div class="hero-stage">
+        <div class="bubble" id="bubble">Hi! I'm Luca.<br>Click me ;)</div>
+        <button class="hero-avatar" id="heroAvatar" aria-label="Avatar di Luca: cliccami"></button>
+        <div class="stage-floor"></div>
+      </div>
+    </div>
+    <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+  </section>
+
+  <!-- LEVELS -->
+  <section class="band" id="projects">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2><span class="sec-icon">◆</span> Projects</h2>
+        <p>Campaigns, films and formats for the brands I've played with. Pick one to start.</p>
+      </div>
+      <div class="filters" id="filters" role="toolbar" aria-label="Filter projects"></div>
+      <div class="levels" id="levelGrid"></div>
+    </div>
+  </section>
+
+  <!-- PLAYER -->
+  <section class="band band-alt" id="resume">
+    <div class="wrap player">
+      <div class="player-card">
+        <div class="player-portrait" id="cardAvatar"></div>
+        <dl class="player-meta">
+          <div><dt>Name</dt><dd>Luca Villa</dd></div>
+          <div><dt>Class</dt><dd>Creative Art Director</dd></div>
+          <div><dt>Sub-class</dt><dd>AI Creative Director <span class="new">NEW</span></dd></div>
+          <div><dt>Guild</dt><dd>Sky · Senior AD &amp; creative lead</dd></div>
+          <div><dt>Origin</dt><dd>Near Milan, Italy</dd></div>
+          <div><dt>Languages</dt><dd>IT · EN · DE</dd></div>
+          <div><dt>Power-ups</dt><dd>Travelling · Hand crafting · Reading books</dd></div>
+        </dl>
+        <a class="btn-ghost" href="assets/CV_Luca_Villa.pdf" target="_blank" rel="noopener">⬇ Download CV</a>
+      </div>
+
+      <div class="player-body">
+        <h2><span class="sec-icon">◆</span> Resume</h2>
+        <div class="bio">
+          <p class="bio-lead">Machines can generate a million images. They still can't tell which one will make you feel something. <mark>That's my job.</mark></p>
+          <p>I'm Luca, a Creative Art Director from a small town near Milan, running on one simple rule: <mark>just heart and brain</mark>. Heart to make people feel something. Brain to make it work for the brand.</p>
+          <p>Since 2017 I've been playing on campaigns for Diesel, Heineken, Netflix, Sky, Mulino Bianco and more. Scoreboard so far: 38 awards for the work I've been part of, including 17 Cannes Lions and a Titanium. Today I'm Senior Art Director &amp; creative lead at Sky, with a Master's in Artificial Intelligence.</p>
+          <p>And yes, I speak fluent AI. I direct <b>100% AI productions</b>, from first idea to final frame, and <b>hybrid productions</b> where live action and AI share the same shot and nobody spots the seam. Anyone can write a prompt. Taste, craft and knowing when to say "not good enough": that's the part I bring.</p>
+          <p>New tools, same old obsession: ideas people remember. Insert coin, let's make one together.</p>
+        </div>
+
+        <h3>Stats</h3>
+        <div class="stats" id="stats"></div>
+
+        <h3>World map</h3>
+        <ol class="map" id="worldMap"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- HI-SCORES -->
+  <section class="band" id="awards">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2><span class="sec-icon">◆</span> Awards &amp; recognitions</h2>
+        <p>Awards won by the campaigns I worked on, together with their teams. ★ = my name appears in the official award credits.</p>
+      </div>
+      <div class="award-sum" id="awardSum"></div>
+      <div class="scroll">
+        <table class="scores">
+          <thead><tr><th>Rank</th><th>Year</th><th>Award</th><th>Festival</th><th>Campaign</th><th class="num">Pts</th></tr></thead>
+          <tbody id="scoreRows"></tbody>
+        </table>
+      </div>
+      <button class="btn-ghost more-btn" id="moreAwards"></button>
+    </div>
+  </section>
+
+  <!-- CONTINUE / CONTATTI -->
+  <section class="band continue" id="contact">
+    <div class="wrap continue-inner">
+      <div>
+        <h2 class="contact-h"><span class="sec-icon">◆</span> Contact</h2>
+        <p class="continue-q">CONTINUE?</p>
+        <div class="countdown" id="countdown" aria-live="polite">9</div>
+        <p class="continue-lead">Want to discover more about me and my work, or have a commission? Send me a message: it would be a pleasure to work with you.</p>
+      </div>
+      <div class="continue-actions">
+        <a class="btn-play big" href="mailto:luca.villa@yahoo.it" id="mailBtn" data-sfx="coin">✉ luca.villa@yahoo.it</a>
+        <button class="btn-ghost" id="copyBtn">Copy email</button>
+        <ul class="socials">
+          <li><a href="https://www.linkedin.com/in/luca-villa-b0257a106" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.instagram.com/lukas0693" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+        <div class="continue-avatar" id="endAvatar"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>© <span id="year"></span> Luca Villa · Creative Art Director · AI Creative Director</span>
+  <a class="foot-privacy" href="privacy.html">Privacy &amp; Cookies</a>
+  <span class="foot-secret">↑ ↑ ↓ ↓ ← → ← → B A</span>
+</footer>
+
+<!-- LIVELLO (modale progetto) -->
+<div class="level" id="level" hidden role="dialog" aria-modal="true" aria-labelledby="levelTitle">
+  <div class="level-wipe"><span id="wipeText">LEVEL 01</span></div>
+  <div class="level-box">
+    <header class="level-head">
+      <div>
+        <p class="level-num" id="levelNum"></p>
+        <h2 id="levelTitle"></h2>
+        <div class="level-trophies" id="levelTrophies"></div>
+        <p class="level-tags" id="levelTags"></p>
+      </div>
+      <div class="level-ctrl">
+        <button class="hud-btn" id="prevBtn" aria-label="Previous level">◀</button>
+        <button class="hud-btn" id="nextBtn" aria-label="Next level">▶</button>
+        <button class="hud-btn" id="closeBtn" aria-label="Close">✕ ESC</button>
+      </div>
+    </header>
+    <div class="level-body" id="levelBody"></div>
+  </div>
+</div>
+
+<div class="crt" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="assets/projects.js"></script>
+<script src="assets/awards.js"></script>
+<script src="assets/avatar.js"></script>
+<script src="assets/main.js"></script>
+</body>
+</html>

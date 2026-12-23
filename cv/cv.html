@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Luca Villa — Creative Art Director | AI Creative Director — Resume</title>
+<meta name="author" content="Luca Villa">
+<!-- Sorgente del CV in PDF (1 pagina A4). Si genera con: node cv/build.js
+     Il telefono NON è nel file: la versione privata si fa con CV_PHONE="+39 ..." OUT=percorso.pdf node cv/build.js
+     ATS: testo vero e selezionabile, ordine di lettura lineare (nome → contatti → profilo → esperienza → formazione → competenze),
+     titoli di sezione standard, date nel formato "2022 – Present". -->
+<link rel="stylesheet" href="../assets/fonts.css">
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --bg: #0c0b1a; --card: #15133a; --line: #2e2b78; --ink: #f6e8d2; --dim: #bdb7d8;
+    --red: #ff2a4f; --yel: #ffd23f;
+    --px: "Press Start 2P", monospace; --disp: "Rubik Mono One", sans-serif; --term: "Space Grotesk", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font: 9.6pt/1.4 var(--term); }
+  .page { width: 210mm; height: 297mm; padding: 9mm 11mm 6mm; display: flex; flex-direction: column; gap: 3.6mm; overflow: hidden;
+    background: radial-gradient(ellipse 60% 30% at 100% 0%, rgba(255,42,79,.17), transparent 70%), var(--bg); }
+  a { color: inherit; text-decoration: none; }
+  p { margin: 0; }
+  .card { background: var(--card); border: .35mm solid var(--line); padding: 3.6mm 4.4mm; position: relative; }
+  .card::before { content: ""; position: absolute; left: -.35mm; top: -.35mm; width: 6mm; height: 1mm; background: var(--red); }
+  h2 { margin: 0 0 2.8mm; font: 700 11.5pt/1 var(--term); color: #fffaf0; display: flex; align-items: center; gap: 2.2mm; letter-spacing: 0; }
+  h2 svg { width: 4.6mm; height: 4.6mm; flex: none; }
+
+  /* ---------- TESTATA ---------- */
+  .hero { display: grid; grid-template-columns: 1fr 82mm; gap: 6mm; align-items: stretch; }
+  h1 { margin: 0; font: 42pt/.9 var(--disp); color: #fffaf0; position: relative; }
+  h1 canvas { position: absolute; left: 1.4mm; top: 1.4mm; z-index: -1; pointer-events: none; }
+  .hero > div:first-child { position: relative; z-index: 0; }
+  .title { margin-top: 4mm; font-size: 14pt; font-weight: 700; color: var(--yel); line-height: 1.25; }
+  .spec { margin-top: 3mm; font-size: 9.2pt; color: var(--dim); line-height: 1.6; }
+  .spec b { color: var(--red); font-weight: 400; margin: 0 1mm; }
+  .side { display: grid; gap: 2.6mm; align-content: start; }
+  .contact { display: grid; gap: 1.6mm; padding: 3.2mm 4.2mm; }
+  .contact p { display: grid; grid-template-columns: 5mm 1fr; align-items: center; gap: 2mm; font-size: 9.6pt; }
+  .contact svg { width: 4.2mm; height: 4.2mm; }
+  .badge { display: grid; grid-template-columns: 15mm 1fr; align-items: center; gap: 3mm; padding: 2mm 4.2mm; }
+  .badge .av { width: 13.6mm; height: 17mm; filter: drop-shadow(0 0 3mm rgba(255,42,79,.5)); }
+  .badge .av svg { width: 100%; height: 100%; display: block; }
+  .badge b { display: block; font: 15pt/1 var(--px); color: var(--yel); }
+  .badge span { font-size: 10pt; font-weight: 600; line-height: 1.25; display: block; margin-top: 1.6mm; }
+
+  /* ---------- PROFILO ---------- */
+  .profile { display: grid; grid-template-columns: 1fr 62mm; gap: 6mm; }
+  .profile p { font-size: 10pt; line-height: 1.5; }
+  .profile p strong { color: var(--yel); font-weight: 600; }
+  .keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2mm; border-left: .35mm solid var(--line); padding-left: 5mm; }
+  .keys h3 { grid-column: 1 / -1; margin: 0; font-size: 9.5pt; color: var(--dim); font-weight: 600; }
+  .key { display: grid; justify-items: center; gap: 1.4mm; text-align: center; font-size: 7.8pt; line-height: 1.2; }
+  .key i { width: 11.5mm; height: 11.5mm; display: grid; place-items: center; border: .35mm solid var(--line); background: var(--bg); }
+  .key svg { width: 8mm; height: 8mm; }
+
+  /* ---------- TRE COLONNE ---------- */
+  .cols { display: grid; grid-template-columns: 1.45fr 1fr .8fr; gap: 4mm; }
+  .tl { list-style: none; margin: 0; padding: 0 0 0 5mm; position: relative; }
+  .tl::before { content: ""; position: absolute; left: 1.1mm; top: 1.5mm; bottom: 1.5mm; width: .5mm; background: var(--line); }
+  .tl li { position: relative; padding-bottom: 2.6mm; }
+  .tl li:last-child { padding-bottom: 0; }
+  .tl li::before { content: ""; position: absolute; left: -5mm; top: .9mm; width: 2.7mm; height: 2.7mm; background: var(--bg); border: .6mm solid var(--red); }
+  .tl li.now::before { background: var(--yel); border-color: var(--yel); box-shadow: 0 0 2.5mm rgba(255,210,63,.6); }
+  .tl time { display: block; font-size: 8.3pt; font-weight: 700; color: var(--yel); }
+  .tl h3 { margin: .4mm 0 0; font-size: 10pt; line-height: 1.2; font-weight: 700; color: #fffaf0; }
+  .tl .org { font-size: 8.8pt; color: var(--dim); }
+  .tl p.d { font-size: 8.4pt; line-height: 1.38; margin-top: .6mm; color: #e9dfcf; }
+
+  .soft { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.4mm 2mm; }
+  .soft figure { margin: 0; display: grid; justify-items: center; gap: 1.2mm; font-size: 7.6pt; text-align: center; line-height: 1.15; }
+  .logo { width: 11.5mm; height: 11.5mm; border-radius: 2.2mm; display: grid; place-items: center; font: 700 13pt/1 var(--term); letter-spacing: -.02em; border: .45mm solid currentColor; }
+  .lang { margin-top: 3mm; padding-top: 2.6mm; border-top: .35mm solid var(--line); }
+  .lang h2 { margin-bottom: 2mm; }
+  .lang p { display: flex; justify-content: space-between; font-size: 9.2pt; }
+  .lang p span { color: var(--dim); }
+
+  /* ---------- RIGA FINALE ---------- */
+  .bottom { display: grid; grid-template-columns: 44mm 1fr; gap: 4mm; }
+  .qr { display: grid; justify-items: center; align-content: center; gap: 2.4mm; text-align: center; }
+  .qr img { width: 24mm; height: 24mm; display: block; }
+  .qr p { font-size: 9pt; font-weight: 600; }
+  .hl { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm; }
+  .hl div { display: grid; grid-template-columns: 9mm 1fr; gap: 2.6mm; align-items: center; padding: 2.4mm 3mm; background: var(--bg); border: .35mm solid var(--line); }
+  .hl svg { width: 9mm; height: 9mm; }
+  .hl b { display: block; font-size: 10pt; color: #fffaf0; }
+  .hl span { display: block; font-size: 8pt; color: var(--dim); line-height: 1.3; }
+
+  .foot { display: flex; justify-content: center; gap: 6mm; padding: 2.6mm; border: .35mm solid var(--line); font-size: 9.4pt; font-weight: 600; }
+  .foot i { color: var(--red); font-style: normal; }
+  .gdpr { font-size: 6.4pt; color: var(--dim); text-align: center; margin-top: auto; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- TESTATA: nome, ruolo, contatti -->
+  <header class="hero">
+    <div>
+      <h1>LUCA<br>VILLA</h1>
+      <p class="title">Senior Art Director &amp; GenAI Creative<br>Creative Art Director · AI Creative Director</p>
+      <p class="spec">Art Direction<b>•</b>AI Video Production<b>•</b>Advertising Campaigns<b>•</b>Film &amp; Video<b>•</b>Social Media<b>•</b>Branding</p>
+    </div>
+    <div class="side">
+      <div class="card contact">
+        <p id="phone" hidden><svg viewBox="0 0 24 24" fill="none" stroke="#ff2a4f" stroke-width="2"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span id="phoneNum"></span></p>
+        <p><svg viewBox="0 0 24 24" fill="none" stroke="#ff2a4f" stroke-width="2"><rect x="3" y="5" width="18" height="14"/><path d="m3 6 9 7 9-7"/></svg><a href="mailto:luca.villa@yahoo.it">luca.villa@yahoo.it</a></p>
+        <p><svg viewBox="0 0 24 24" fill="none" stroke="#ff2a4f" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><a href="https://lucavillart.com">lucavillart.com</a></p>
+        <p><svg viewBox="0 0 24 24" fill="none" stroke="#ff2a4f" stroke-width="2"><rect x="3" y="3" width="18" height="18"/><path d="M8 10v7M8 7v.5M12 17v-4a2.5 2.5 0 0 1 5 0v4M12 10v7"/></svg><a href="https://www.linkedin.com/in/luca-villa-b0257a106">linkedin.com/in/luca-villa-b0257a106</a></p>
+        <p><svg viewBox="0 0 24 24" fill="none" stroke="#ff2a4f" stroke-width="2"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Arcore (Milan area), Italy</span></p>
+      </div>
+      <div class="card badge">
+        <div class="av" id="av" aria-hidden="true"></div>
+        <p><b id="yrs">8+</b><span>years of experience in advertising</span></p>
+      </div>
+    </div>
+  </header>
+
+  <!-- PROFILO -->
+  <section class="card profile">
+    <div>
+      <h2><svg viewBox="0 0 24 24" fill="none" stroke="#ff2a4f" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile</h2>
+      <p>Senior Art Director with <strong>9+ years</strong> in international advertising agencies and in-house at <strong>Sky Italia</strong>, with a <strong>Master's in Artificial Intelligence</strong>. I direct <strong>100% AI productions</strong> and <strong>hybrid productions</strong> (live action + generative AI) for brands such as Sky, Netflix, Diesel and Heineken.</p>
+    </div>
+    <div class="keys">
+      <h3>Key skills</h3>
+      <div class="key"><i><svg viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="1.8"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></i>AI video production</div>
+      <div class="key"><i><svg viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="1.8"><path d="M7 3v14h14M3 7h14v14"/></svg></i>Art direction</div>
+      <div class="key"><i><svg viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="1.8"><rect x="3" y="9" width="18" height="12"/><path d="M3 9l2-5 16 0-2 5M9 4l-2 5M15 4l-2 5"/></svg></i>Film &amp; video</div>
+    </div>
+  </section>
+
+  <!-- ESPERIENZA · FORMAZIONE · SOFTWARE -->
+  <div class="cols">
+    <section class="card">
+      <h2><svg viewBox="0 0 24 24" fill="none" stroke="#ff2a4f" stroke-width="2"><rect x="3" y="7" width="18" height="13"/><path d="M9 7V4h6v3M3 12h18"/></svg>Work Experience</h2>
+      <ol class="tl">
+        <li class="now"><time>Feb 2023 – Present</time><h3>Senior Art Director – Creative Lead</h3><p class="org">Sky Italia · Milan</p>
+          <p class="d">Campaigns, films and formats for Sky Sport, Sky Brand, Sky WiFi and Sky &amp; Netflix. Directs 100% AI brand films, from direction to generation and editing.</p></li>
+        <li><time>Oct 2021 – Apr 2023</time><h3>Senior Art Director</h3><p class="org">Alkemy · Milan</p></li>
+        <li><time>Apr 2018 – Nov 2021</time><h3>Art Director</h3><p class="org">Publicis Italy · Milan</p>
+          <p class="d">Integrated campaigns for Diesel and Heineken.</p></li>
+        <li><time>Apr 2017 – Apr 2018</time><h3>Junior Art Director</h3><p class="org">Saatchi &amp; Saatchi · Milan</p></li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2><svg viewBox="0 0 24 24" fill="none" stroke="#ff2a4f" stroke-width="2"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>Education</h2>
+      <ol class="tl">
+        <li class="now"><time>May – Jul 2024</time><h3>Master's Degree, Artificial Intelligence</h3><p class="org">MIAT – Multiverse Institute for Arts and Technology</p></li>
+        <li><time>2017</time><h3>Certificate, English</h3><p class="org">British Study Centres</p></li>
+        <li><time>2014 – 2017</time><h3>Bachelor's Degree, Communication Design</h3><p class="org">Politecnico di Milano</p></li>
+        <li><time>2006 – 2011</time><h3>High School Diploma, Graphic Design</h3><p class="org">I.I.S. M.K. Gandhi</p></li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2><svg viewBox="0 0 24 24" fill="none" stroke="#ff2a4f" stroke-width="2"><rect x="3" y="4" width="18" height="13"/><path d="M8 21h8M12 17v4"/></svg>Software</h2>
+      <div class="soft">
+        <figure><div class="logo" style="background:#001e36;color:#31a8ff">Ps</div>Photoshop</figure>
+        <figure><div class="logo" style="background:#330000;color:#ff9a00">Ai</div>Illustrator</figure>
+        <figure><div class="logo" style="background:#49021f;color:#ff3366">Id</div>InDesign</figure>
+        <figure><div class="logo" style="background:#00005b;color:#9999ff">Ae</div>After Effects</figure>
+        <figure><div class="logo" style="background:#00005b;color:#9999ff">Pr</div>Premiere Pro</figure>
+        <figure><div class="logo" style="background:#470137;color:#ff61f6">Xd</div>Adobe XD</figure>
+      </div>
+      <div class="lang">
+        <h2>Languages</h2>
+        <p>Italian <span>Native</span></p>
+        <p>English <span>Professional</span></p>
+      </div>
+    </section>
+  </div>
+
+  <!-- PORTFOLIO + PUNTI DI FORZA -->
+  <div class="bottom">
+    <section class="card qr">
+      <h2 style="margin:0">See my work</h2>
+      <img src="qr.svg" alt="QR code: lucavillart.com">
+      <p>lucavillart.com</p>
+    </section>
+    <section class="card">
+      <h2><svg viewBox="0 0 24 24" fill="none" stroke="#ff2a4f" stroke-width="2"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Highlights</h2>
+      <div class="hl">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="1.6"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8z"/></svg><p><b>100% AI productions</b><span>Brand films made entirely with generative AI, from direction to edit.</span></p></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="1.6"><rect x="2" y="6" width="13" height="12"/><path d="M15 10l7-4v12l-7-4"/></svg><p><b>Hybrid productions</b><span>Live action and AI in the same shot.</span></p></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="1.6"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20a6 6 0 0 1 12 0M10 20a6 6 0 0 1 12 0"/></svg><p><b>Leadership</b><span>Creative lead at Sky; agency years at Saatchi &amp; Saatchi, Publicis, Alkemy.</span></p></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="1.6"><path d="M3 12l9-9 9 9-9 9z"/><path d="M12 8v8M8 12h8"/></svg><p><b>Top brands</b><span>Sky, Netflix, Diesel, Heineken, Mulino Bianco, Rado.</span></p></div>
+      </div>
+    </section>
+  </div>
+
+  <p class="gdpr">I authorise the processing of the personal data in this CV under Regulation (EU) 2016/679 (GDPR) and Italian Legislative Decree 196/2003.</p>
+</div>
+
+<script src="../assets/avatar.js"></script>
+<script>
+  Avatar.mount(document.getElementById('av'));
+  // ombra rossa del nome come immagine (così gli ATS leggono il nome una volta sola)
+  document.fonts.ready.then(() => {
+    const h = document.querySelector('h1'), cs = getComputedStyle(h), k = 4;
+    const c = document.createElement('canvas'), r = h.getBoundingClientRect();
+    c.width = r.width * k; c.height = r.height * k; c.style.width = r.width + 'px'; c.style.height = r.height + 'px';
+    const x = c.getContext('2d'); x.scale(k, k); x.fillStyle = '#ff2a4f'; x.font = `${cs.fontSize} ${cs.fontFamily}`; x.textBaseline = 'alphabetic';
+    const lh = parseFloat(cs.lineHeight), fs = parseFloat(cs.fontSize);
+    h.innerText.split('\n').forEach((t, i) => x.fillText(t, 0, i * lh + (lh + fs * .72) / 2));
+    h.appendChild(c); document.body.dataset.ready = 1;
+  });
+  document.getElementById('yrs').textContent = (new Date().getFullYear() - 2017) + '+';
+</script>
+</body>
+</html>
